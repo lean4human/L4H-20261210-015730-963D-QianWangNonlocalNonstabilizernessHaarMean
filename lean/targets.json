@@ -24,6 +24,30 @@
           "value": "精确平均值给出 Haar 随机两量子比特纯态在局部基变换优化后通常保留多少非稳定子性。论文第 III 节将该问题类比于纠缠熵的 Haar 平均。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict interior 0<y<ln(4/3) uses the published expression with positive denominator. The endpoints and outside are zero, and convergence near the endpoints is covered by Integrable.",
+        "correspondence": {
+          "conclusion": "The complete frozen claim is integrability of yP(y) and equality of its real integral with 10/3−π, with the exact constant supplied by the later theorem.",
+          "correspondence": "Every factor and paired sign of (C5) matches the conditional density. The target conjunction expresses convergence and the exact value of the same first moment.",
+          "definitions": "Section II Eqs. (1)–(2) defines NN using local unitaries and second SRE. Appendix C p. 6 gives the x density and (C1), and p. 7 gives z after (C4) and the density (C5).",
+          "hypotheses": "The ensemble is Haar-random pure two-qubit states. Given the published density, the real-analysis target has no added hypotheses. The measure is real Lebesgue measure.",
+          "reviewer": "site-review-aKKzgOylSh0gsPjQs791dgjFrlneFlAsSArg72I9EMI",
+          "scope": "The target evaluates the literal Appendix C formula with zero extension. The paper supplies the quantum and probability reduction. The independent Appendix A, Appendix F and Section VI questions are separately located.",
+          "source_statement": "Section III p. 3 states that a closed form of the average NN remains unclear. Appendix C p. 7 immediately after Eq. (C5) explicitly asks for the first moment and gives 0.1917 numerically."
+        },
+        "dependencies": "Target.lean imports Mathlib and locally defines z and the density. The paper supplies Eq. (C5); the pinned later result has the same claim. The submitted proof remains subject to the server and repository CI.",
+        "domains": "The quantum context is the tensor product of two complex two-dimensional spaces. The Schmidt weight is in [0,1]. The density argument and integration variable range over the real numbers.",
+        "evidence": {
+          "audit_sha256": "619ef8f089f46a431c772338d13ab842e31474c37816d97cb1a780872b9aed27",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8c0030ea91ebe92b6b5349f04b839be3596c5e965e432a882587fc38d1e3520a"
+        },
+        "nonvacuity": "The support interior is nonempty, the denominator and root arguments are positive there and the integrand is nonzero. The proposition requires existence and value of the finite integral.",
+        "preparer": "site-publication-54a9271719f97b126b9307639384d8fbeeef9caa",
+        "reviewer": "site-review-aKKzgOylSh0gsPjQs791dgjFrlneFlAsSArg72I9EMI",
+        "source_sha256": "dd48ccee0d49fcc53b9dc38bf41b8cb5e493afd1f255e1862d67b35ba017c016",
+        "target_digest": "2415a03fc26d4a9f6e9a8a6b363a4b29b0d47b208a06039622945fa59e13b733"
+      },
       "source": {
         "authors": [
           "Dongheng Qian",
@@ -35,7 +59,7 @@
         "revision": "54a9271719f97b126b9307639384d8fbeeef9caa",
         "sha256": "dd48ccee0d49fcc53b9dc38bf41b8cb5e493afd1f255e1862d67b35ba017c016"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2415a03fc26d4a9f6e9a8a6b363a4b29b0d47b208a06039622945fa59e13b733"
     }
   }
