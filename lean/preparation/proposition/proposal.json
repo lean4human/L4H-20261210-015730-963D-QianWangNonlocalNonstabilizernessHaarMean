@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $0<y<\\ln(4/3)$, put $z=\\sqrt{4-3e^y}$ and use the density in Eq. (C5).\n$$\nP(y)=\\frac{3e^{-y/2}}{4z\\sqrt{2(e^y-1)}}\n\\left[\n  (e^{y/2}+z)\\sqrt{1-e^{-y/2}z}\n  +(e^{y/2}-z)\\sqrt{1+e^{-y/2}z}\n\\right].\n$$\nSet $P(y)=0$ elsewhere, including at the two endpoints.",
+      "id": "density",
+      "lean_fragment": "noncomputable def wishpool_zC (y : ℝ) : ℝ := Real.sqrt (4 - 3 * Real.exp y)\n\nnoncomputable def wishpool_nnDensity (y : ℝ) : ℝ :=\n  if 0 < y ∧ y < Real.log (4 / 3) then\n    3 * Real.exp (-y / 2) / (4 * wishpool_zC y * Real.sqrt (2 * (Real.exp y - 1))) *\n      ((Real.exp (y / 2) + wishpool_zC y) * Real.sqrt (1 - Real.exp (-y / 2) * wishpool_zC y) +\n        (Real.exp (y / 2) - wishpool_zC y) * Real.sqrt (1 + Real.exp (-y / 2) * wishpool_zC y))\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $y\\mapsto yP(y)$ is Lebesgue integrable on $\\mathbb{R}$",
+      "id": "integrability",
+      "lean_fragment": "MeasureTheory.Integrable (fun y : ℝ => y * wishpool_nnDensity y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and evaluate its integral in closed form by showing\n$$\n\\int_{\\mathbb{R}} yP(y)\\,dy=\\frac{10}{3}-\\pi.\n$$",
+      "id": "closed-form",
+      "lean_fragment": "∫ y : ℝ, y * wishpool_nnDensity y = 10 / 3 - Real.pi",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-54a9271719f97b126b9307639384d8fbeeef9caa",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the literal (C5) density on its open support with zero extension and asks for Lebesgue integrability of its first moment integrand and the exact value $10/3-\\pi$. The source supplies the reduction to this density.",
+      "credit": "Dongheng Qian and Jing Wang ask the closed-form question in arXiv:2502.06393v4, Section III and Appendix C. The later formal convergence and evaluation are credited to TrureTuring contributors, declaration D5.S3.Quantum.Magic.NonlocalNonstabilizernessHaarMean.result at 127a4c4469f9961df7d842b65d95551a569210a7.",
+      "motivation": "The exact mean quantifies how much non-local nonstabilizerness typically survives local unitary optimization of the second stabilizer Rényi entropy for Haar-random two-qubit pure states. Section III compares this quantity with average entanglement entropy.",
+      "statement": "For a Haar-random two-qubit pure state, let $x=\\cos^2\\theta$ be its Schmidt weight, with density $3(1-2x)^2$ on $[0,1]$. The non-local nonstabilizerness defined using the second stabilizer Rényi entropy is given by Appendix C, Eq. (C1).\n$$\nM(x)=\\ln\\!\\left(\\frac{1}{1+4x(x-1)(1-2x)^2}\\right),\\qquad y=M(x).\n$$\nFor $0<y<\\ln(4/3)$, put $z=\\sqrt{4-3e^y}$ and use the density in Eq. (C5).\n$$\nP(y)=\\frac{3e^{-y/2}}{4z\\sqrt{2(e^y-1)}}\n\\left[\n  (e^{y/2}+z)\\sqrt{1-e^{-y/2}z}\n  +(e^{y/2}-z)\\sqrt{1+e^{-y/2}z}\n\\right].\n$$\nSet $P(y)=0$ elsewhere, including at the two endpoints. Prove that $y\\mapsto yP(y)$ is Lebesgue integrable on $\\mathbb{R}$ and evaluate its integral in closed form by showing\n$$\n\\int_{\\mathbb{R}} yP(y)\\,dy=\\frac{10}{3}-\\pi.\n$$",
+      "title": "Qian–Wang’s Haar-mean question for two-qubit non-local nonstabilizerness"
+    },
+    "zh": {
+      "contribution": "目标在开区间内固定附录 C 式 (C5) 的实函数密度，在区间之外作零延拓，同时要求一阶矩被积函数的 Lebesgue 可积性及精确积分值 $10/3-\\pi$。从量子纯态系综到密度的归约采用原文公式。",
+      "credit": "Dongheng Qian 与 Jing Wang 在 arXiv:2502.06393v4 第 III 节及附录 C 提出闭式问题。后续形式化归功于 TrureTuring 贡献者，固定提交 127a4c4469f9961df7d842b65d95551a569210a7 的 D5.S3.Quantum.Magic.NonlocalNonstabilizernessHaarMean.result。",
+      "motivation": "精确均值刻画 Haar 随机两量子比特纯态在局部幺正优化后，二阶稳定子 Rényi 熵对应的典型非局域非稳定子性。论文第 III 节将其与平均纠缠熵类比。",
+      "statement": "设 $x=\\cos^2\\theta$ 是一个 Haar 随机两量子比特纯态的 Schmidt 权重，其在 $[0,1]$ 上的密度为 $3(1-2x)^2$。由二阶稳定子 Rényi 熵定义的非局域非稳定子性由附录 C 式 (C1) 给出。\n$$\nM(x)=\\ln\\!\\left(\\frac{1}{1+4x(x-1)(1-2x)^2}\\right),\\qquad y=M(x).\n$$\n当 $0<y<\\ln(4/3)$ 时，令 $z=\\sqrt{4-3e^y}$，并采用式 (C5) 的密度。\n$$\nP(y)=\\frac{3e^{-y/2}}{4z\\sqrt{2(e^y-1)}}\n\\left[\n  (e^{y/2}+z)\\sqrt{1-e^{-y/2}z}\n  +(e^{y/2}-z)\\sqrt{1+e^{-y/2}z}\n\\right].\n$$\n在该区间之外令 $P(y)=0$，两个端点也取零。证明 $y\\mapsto yP(y)$ 在 $\\mathbb{R}$ 上 Lebesgue 可积，并证明其积分的闭式为\n$$\n\\int_{\\mathbb{R}} yP(y)\\,dy=\\frac{10}{3}-\\pi.\n$$",
+      "title": "Qian–Wang 的两量子比特非局域非稳定子性 Haar 平均问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015730-963D-QianWangNonlocalNonstabilizernessHaarMean",
+  "review_scope": {
+    "boundary_cases": "The strict interior 0<y<ln(4/3) uses the published expression with positive denominator. The endpoints and outside are zero, and convergence near the endpoints is covered by Integrable.",
+    "correspondence": {
+      "conclusion": "The complete frozen claim is integrability of yP(y) and equality of its real integral with 10/3−π, with the exact constant supplied by the later theorem.",
+      "correspondence": "Every factor and paired sign of (C5) matches the conditional density. The target conjunction expresses convergence and the exact value of the same first moment.",
+      "definitions": "Section II Eqs. (1)–(2) defines NN using local unitaries and second SRE. Appendix C p. 6 gives the x density and (C1), and p. 7 gives z after (C4) and the density (C5).",
+      "hypotheses": "The ensemble is Haar-random pure two-qubit states. Given the published density, the real-analysis target has no added hypotheses. The measure is real Lebesgue measure.",
+      "reviewer": "site-review-aKKzgOylSh0gsPjQs791dgjFrlneFlAsSArg72I9EMI",
+      "scope": "The target evaluates the literal Appendix C formula with zero extension. The paper supplies the quantum and probability reduction. The independent Appendix A, Appendix F and Section VI questions are separately located.",
+      "source_statement": "Section III p. 3 states that a closed form of the average NN remains unclear. Appendix C p. 7 immediately after Eq. (C5) explicitly asks for the first moment and gives 0.1917 numerically."
+    },
+    "dependencies": "Target.lean imports Mathlib and locally defines z and the density. The paper supplies Eq. (C5); the pinned later result has the same claim. The submitted proof remains subject to the server and repository CI.",
+    "domains": "The quantum context is the tensor product of two complex two-dimensional spaces. The Schmidt weight is in [0,1]. The density argument and integration variable range over the real numbers.",
+    "nonvacuity": "The support interior is nonempty, the denominator and root arguments are positive there and the integrand is nonzero. The proposition requires existence and value of the finite integral.",
+    "preparer": "site-publication-54a9271719f97b126b9307639384d8fbeeef9caa",
+    "reviewer": "site-review-aKKzgOylSh0gsPjQs791dgjFrlneFlAsSArg72I9EMI",
+    "source_sha256": "dd48ccee0d49fcc53b9dc38bf41b8cb5e493afd1f255e1862d67b35ba017c016",
+    "target_digest": "2415a03fc26d4a9f6e9a8a6b363a4b29b0d47b208a06039622945fa59e13b733"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dongheng Qian",
+      "Jing Wang"
+    ],
+    "locator": "arXiv:2502.06393v4, Section III, p. 3, last paragraph. Appendix C, p. 7, Eq. (C5) and the paragraph immediately following it. The Schmidt-weight density and Eq. (C1) are on p. 6.",
+    "path": "README.md",
+    "prior_credit": "Dongheng Qian and Jing Wang left the closed form of the Haar average of two-qubit non-local nonstabilizerness unclear in Section III and Appendix C of arXiv:2502.06393v4. The fixed TrureTuring declaration D5/S3/Quantum/Magic/NonlocalNonstabilizernessHaarMean.result at commit 127a4c4469f9961df7d842b65d95551a569210a7 proves integrability of the literal Eq. (C5) first moment and its value 10/3 − π.",
+    "revision": "54a9271719f97b126b9307639384d8fbeeef9caa",
+    "sha256": "dd48ccee0d49fcc53b9dc38bf41b8cb5e493afd1f255e1862d67b35ba017c016"
+  },
+  "source_digest": "dd48ccee0d49fcc53b9dc38bf41b8cb5e493afd1f255e1862d67b35ba017c016",
+  "sources": {
+    "README.md": {
+      "sha256": "dd48ccee0d49fcc53b9dc38bf41b8cb5e493afd1f255e1862d67b35ba017c016"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\n\nnoncomputable def wishpool_zC (y : ℝ) : ℝ := Real.sqrt (4 - 3 * Real.exp y)\n\nnoncomputable def wishpool_nnDensity (y : ℝ) : ℝ :=\n  if 0 < y ∧ y < Real.log (4 / 3) then\n    3 * Real.exp (-y / 2) / (4 * wishpool_zC y * Real.sqrt (2 * (Real.exp y - 1))) *\n      ((Real.exp (y / 2) + wishpool_zC y) * Real.sqrt (1 - Real.exp (-y / 2) * wishpool_zC y) +\n        (Real.exp (y / 2) - wishpool_zC y) * Real.sqrt (1 + Real.exp (-y / 2) * wishpool_zC y))\n  else 0\n\ndef wishpool_target_prop : Prop :=\n  MeasureTheory.Integrable (fun y : ℝ => y * wishpool_nnDensity y) ∧\n    ∫ y : ℝ, y * wishpool_nnDensity y = 10 / 3 - Real.pi\n",
+    "state": "preparing",
+    "target_digest": "2415a03fc26d4a9f6e9a8a6b363a4b29b0d47b208a06039622945fa59e13b733"
+  },
+  "target_id": "proposition"
+}
