@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict guard makes the density zero at both endpoints. Values at the two individual points preserve the first moment under Lebesgue measure.",
+      "clause": "density",
+      "conclusion": "The frozen definitions give the literal source density on 0<y<ln(4/3) and the specified zero extension on its entire complement.",
+      "definitions": "Appendix C p. 7 defines z as sqrt(4−3 exp y). Eq. (C5) has the same prefactor, two summands, root arguments, exponential signs and paired signs as wishpool_nnDensity.",
+      "dependencies": "Mathlib provides Real.sqrt, Real.exp and Real.log. The paper supplies the physical and probability reduction through Eq. (C1) and Eq. (C5).",
+      "hypotheses": "Haar-distributed two-qubit pure states have Schmidt weight x=cos²θ with density 3(1−2x)² on [0,1]. Eq. (C1) and Eq. (C5) supply the reduction to a real density.",
+      "nonvacuity": "The interval is nonempty since ln(4/3)>0. In its interior 1<exp y<4/3, hence 0<z<1, the root arguments are positive and the denominator is nonzero.",
+      "quantifiers": "Both definitions take any real y. The conditional guard selects exactly the interior of the source range and the else branch covers all remaining real numbers.",
+      "scope_and_credit": "Qian and Wang derive the density in Appendix C. This freeze uses that literal formula with an explicit endpoint convention for the real first moment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints may be singular in the interior expression. Their point values are zero, while Integrable requires control of the interior near both endpoints.",
+      "clause": "integrability",
+      "conclusion": "The first conjunct explicitly requires Lebesgue integrability, giving convergence and a finite first moment as stated in the frozen manuscript.",
+      "definitions": "The lambda fun y : ℝ => y * wishpool_nnDensity y is precisely yP(y). MeasureTheory.Integrable uses the default real Lebesgue measure.",
+      "dependencies": "Mathlib supplies the measure and Integrable predicate. The exact formula and support are defined in Target.lean without an assumed integrability axiom.",
+      "hypotheses": "The density is fixed by the preceding local definitions. The Haar ensemble enters through the source formula and the integrand has no added hypothesis.",
+      "nonvacuity": "The integrand is positive on the nonempty open interval since y>0, z>0 and exp(y/2)>z there. Integrability is a substantive requirement.",
+      "quantifiers": "Integrable applies to the fixed function on all real numbers. The proposition has no free state or parameter and no additional antecedent.",
+      "scope_and_credit": "Appendix C reports a numerical mean. The frozen target makes existence explicit, and the pinned TrureTuring result proves integrability of this function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integral over all real numbers equals the integral on the open range because the density is zero outside it, including both endpoints.",
+      "clause": "closed-form",
+      "conclusion": "The second conjunct is the affirmative evaluation as 10/3−π, approximately 0.1917406797, consistent with the reported 0.1917 and 0.192.",
+      "definitions": "The integrand uses the identical wishpool_nnDensity and the factor y. The right hand side is the real number ten divided by three minus Real.pi.",
+      "dependencies": "Mathlib supplies the Lebesgue real integral and Real.pi. The pinned result has the same two conjuncts after unfolding the corresponding definitions.",
+      "hypotheses": "The first conjunct ensures the finite Lebesgue first moment exists. The zero extension incorporates the source range without additional assumptions.",
+      "nonvacuity": "The constant is nonzero and the density is nontrivial. The equation is coupled with explicit integrability and contains no impossible premise.",
+      "quantifiers": "The integral binds y on the real line with the density fixed for the two-qubit Haar ensemble. The equation is a closed proposition.",
+      "scope_and_credit": "Qian and Wang ask for the closed form in Section III and Appendix C. The exact evaluation and convergence proof are credited to the fixed later TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8c0030ea91ebe92b6b5349f04b839be3596c5e965e432a882587fc38d1e3520a",
+  "repository": "lean4human/L4H-20261210-015730-963D-QianWangNonlocalNonstabilizernessHaarMean",
+  "reviewer_operation": "site-review-aKKzgOylSh0gsPjQs791dgjFrlneFlAsSArg72I9EMI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section III p. 3 and Appendix C pp. 6–7 identify the same single question of the Haar first moment. The source supplies the x distribution, Eq. (C1), range and literal Eq. (C5) density and asks for its first moment. The two language versions accurately state the same definitions, open support, zero extension, real Lebesgue integrability and equality with 10/3−π. The endpoint convention preserves the published integral. The three clause anchors cover all obligations of the frozen analytic target, and the later fixed theorem supplies the exact value and convergence.",
+  "source_digest": "dd48ccee0d49fcc53b9dc38bf41b8cb5e493afd1f255e1862d67b35ba017c016",
+  "target_id": "proposition"
+}
