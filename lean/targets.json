@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-015730-963D-QianWangNonlocalNonstabilizernessHaarMean",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a Haar-random two-qubit pure state, let $x=\\cos^2\\theta$ be its Schmidt weight, with density $3(1-2x)^2$ on $[0,1]$. The non-local nonstabilizerness defined using the second stabilizer Rényi entropy is given by Appendix C, Eq. (C1).\n$$\nM(x)=\\ln\\!\\left(\\frac{1}{1+4x(x-1)(1-2x)^2}\\right),\\qquad y=M(x).\n$$\nFor $0<y<\\ln(4/3)$, put $z=\\sqrt{4-3e^y}$ and use the density in Eq. (C5).\n$$\nP(y)=\\frac{3e^{-y/2}}{4z\\sqrt{2(e^y-1)}}\n\\left[\n  (e^{y/2}+z)\\sqrt{1-e^{-y/2}z}\n  +(e^{y/2}-z)\\sqrt{1+e^{-y/2}z}\n\\right].\n$$\nSet $P(y)=0$ elsewhere, including at the two endpoints. Prove that $y\\mapsto yP(y)$ is Lebesgue integrable on $\\mathbb{R}$ and evaluate its integral in closed form by showing\n$$\n\\int_{\\mathbb{R}} yP(y)\\,dy=\\frac{10}{3}-\\pi.\n$$",
+          "title": "Qian–Wang’s Haar-mean question for two-qubit non-local nonstabilizerness",
+          "value": "The exact mean quantifies how much nonstabilizerness typically survives local basis changes in a Haar-random two-qubit pure state. Section III compares this question to the Haar mean of entanglement entropy."
+        },
+        "zh": {
+          "statement": "设 $x=\\cos^2\\theta$ 是一个 Haar 随机两量子比特纯态的 Schmidt 权重，其在 $[0,1]$ 上的密度为 $3(1-2x)^2$。由二阶稳定子 Rényi 熵定义的非局域非稳定子性由附录 C 式 (C1) 给出。\n$$\nM(x)=\\ln\\!\\left(\\frac{1}{1+4x(x-1)(1-2x)^2}\\right),\\qquad y=M(x).\n$$\n当 $0<y<\\ln(4/3)$ 时，令 $z=\\sqrt{4-3e^y}$，并采用式 (C5) 的密度。\n$$\nP(y)=\\frac{3e^{-y/2}}{4z\\sqrt{2(e^y-1)}}\n\\left[\n  (e^{y/2}+z)\\sqrt{1-e^{-y/2}z}\n  +(e^{y/2}-z)\\sqrt{1+e^{-y/2}z}\n\\right].\n$$\n在该区间之外令 $P(y)=0$，两个端点也取零。证明 $y\\mapsto yP(y)$ 在 $\\mathbb{R}$ 上 Lebesgue 可积，并证明其积分的闭式为\n$$\n\\int_{\\mathbb{R}} yP(y)\\,dy=\\frac{10}{3}-\\pi.\n$$",
+          "title": "Qian–Wang 的两量子比特非局域非稳定子性 Haar 平均问题",
+          "value": "精确平均值给出 Haar 随机两量子比特纯态在局部基变换优化后通常保留多少非稳定子性。论文第 III 节将该问题类比于纠缠熵的 Haar 平均。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dongheng Qian",
+          "Jing Wang"
+        ],
+        "locator": "arXiv:2502.06393v4, Section III, p. 3, last paragraph. Appendix C, p. 7, Eq. (C5) and the paragraph immediately following it. The Schmidt-weight density and Eq. (C1) are on p. 6.",
+        "path": "README.md",
+        "prior_credit": "Dongheng Qian and Jing Wang left the closed form of the Haar average of two-qubit non-local nonstabilizerness unclear in Section III and Appendix C of arXiv:2502.06393v4. The fixed TrureTuring declaration D5/S3/Quantum/Magic/NonlocalNonstabilizernessHaarMean.result at commit 127a4c4469f9961df7d842b65d95551a569210a7 proves integrability of the literal Eq. (C5) first moment and its value 10/3 − π.",
+        "revision": "54a9271719f97b126b9307639384d8fbeeef9caa",
+        "sha256": "dd48ccee0d49fcc53b9dc38bf41b8cb5e493afd1f255e1862d67b35ba017c016"
+      },
+      "state": "preparing",
+      "target_digest": "2415a03fc26d4a9f6e9a8a6b363a4b29b0d47b208a06039622945fa59e13b733"
+    }
+  }
 }
